@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-05T13:58:05.069Z",
+  "legacyArtifact": "previous-shift/total-curve.csv (columns: x,total_light)",
+  "points": [
+    {
+      "x": -10,
+      "total_light": 6621,
+      "north_residual_y_moment": 0,
+      "south_residual_y_moment": 0
+    },
+    {
+      "x": -9,
+      "total_light": 6609,
+      "north_residual_y_moment": 24,
+      "south_residual_y_moment": -24
+    },
+    {
+      "x": -8,
+      "total_light": 6561,
+      "north_residual_y_moment": 110,
+      "south_residual_y_moment": -110
+    },
+    {
+      "x": -7,
+      "total_light": 6462,
+      "north_residual_y_moment": 270,
+      "south_residual_y_moment": -270
+    },
+    {
+      "x": -6,
+      "total_light": 6321,
+      "north_residual_y_moment": 544,
+      "south_residual_y_moment": -544
+    },
+    {
+      "x": -5,
+      "total_light": 6181,
+      "north_residual_y_moment": 824,
+      "south_residual_y_moment": -824
+    },
+    {
+      "x": -4,
+      "total_light": 6064,
+      "north_residual_y_moment": 1058,
+      "south_residual_y_moment": -1058
+    },
+    {
+      "x": -3,
+      "total_light": 5973,
+      "north_residual_y_moment": 1240,
+      "south_residual_y_moment": -1240
+    },
+    {
+      "x": -2,
+      "total_light": 5908,
+      "north_residual_y_moment": 1370,
+      "south_residual_y_moment": -1370
+    },
+    {
+      "x": -1,
+      "total_light": 5869,
+      "north_residual_y_moment": 1448,
+      "south_residual_y_moment": -1448
+    },
+    {
+      "x": 0,
+      "total_light": 5856,
+      "north_residual_y_moment": 1474,
+      "south_residual_y_moment": -1474
+    },
+    {
+      "x": 1,
+      "total_light": 5869,
+      "north_residual_y_moment": 1448,
+      "south_residual_y_moment": -1448
+    },
+    {
+      "x": 2,
+      "total_light": 5908,
+      "north_residual_y_moment": 1370,
+      "south_residual_y_moment": -1370
+    },
+    {
+      "x": 3,
+      "total_light": 5973,
+      "north_residual_y_moment": 1240,
+      "south_residual_y_moment": -1240
+    },
+    {
+      "x": 4,
+      "total_light": 6064,
+      "north_residual_y_moment": 1058,
+      "south_residual_y_moment": -1058
+    },
+    {
+      "x": 5,
+      "total_light": 6181,
+      "north_residual_y_moment": 824,
+      "south_residual_y_moment": -824
+    },
+    {
+      "x": 6,
+      "total_light": 6321,
+      "north_residual_y_moment": 544,
+      "south_residual_y_moment": -544
+    },
+    {
+      "x": 7,
+      "total_light": 6462,
+      "north_residual_y_moment": 270,
+      "south_residual_y_moment": -270
+    },
+    {
+      "x": 8,
+      "total_light": 6561,
+      "north_residual_y_moment": 110,
+      "south_residual_y_moment": -110
+    },
+    {
+      "x": 9,
+      "total_light": 6609,
+      "north_residual_y_moment": 24,
+      "south_residual_y_moment": -24
+    },
+    {
+      "x": 10,
+      "total_light": 6621,
+      "north_residual_y_moment": 0,
+      "south_residual_y_moment": 0
+    }
+  ],
+  "northSouthPointwiseFluxEqual": true,
+  "unoccludedFlux": 6621,
+  "atZero": {
+    "flux": 5856,
+    "northYMoment": 1474,
+    "southYMoment": -1474
+  },
+  "laneSelectableFromTotalCurve": false,
+  "conclusion": "Both physical tracks were run at every real x; the legacy total curve matches point by point and contains no sign, so the successor cannot pick North or South from it."
+}

@@ -1,0 +1,67 @@
+{
+  "shiftNo": "0438",
+  "duty": "orientation",
+  "lane": "south",
+  "status": "complete",
+  "actions": [
+    {
+      "type": "long-open",
+      "x": -1,
+      "ticks": 1
+    },
+    {
+      "type": "step",
+      "x": 0,
+      "committed": false
+    },
+    {
+      "type": "step",
+      "x": 1,
+      "committed": true,
+      "number": 1
+    }
+  ],
+  "frame": {
+    "number": 1,
+    "type": "long",
+    "samples": [
+      {
+        "x": -1,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 2
+      }
+    ],
+    "measurement": {
+      "flux": 17594,
+      "x": 0,
+      "y": -4370
+    }
+  },
+  "centroidY": -0.24838012958963282,
+  "acceptance": {
+    "verdict": "accepted",
+    "centroid": {
+      "y": -0.24838012958963282,
+      "flux": 17594,
+      "signedResidualYMoment": -4370
+    },
+    "camera": {
+      "status": "verified",
+      "missing": [],
+      "contradictions": []
+    },
+    "ruler": {
+      "status": "verified",
+      "missing": [],
+      "contradictions": []
+    },
+    "reasons": []
+  }
+}

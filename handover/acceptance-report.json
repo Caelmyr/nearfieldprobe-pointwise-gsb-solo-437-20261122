@@ -1,0 +1,406 @@
+{
+  "generatedAt": "2026-12-05T13:58:05.098Z",
+  "runner": "scripts/run-handover.mjs",
+  "node": "v22.23.4",
+  "groundTruth": {
+    "unoccludedFlux": 6621,
+    "x0Flux": 5856,
+    "shortMomentY": {
+      "north": 1474,
+      "south": -1474
+    },
+    "longFlux": 17594,
+    "longMomentY": {
+      "north": 4370,
+      "south": -4370
+    }
+  },
+  "checks": [
+    {
+      "id": "curve-01",
+      "title": "Both tracks run at every real x; total curve is pointwise identical",
+      "ok": true,
+      "detail": "21 ticks x=-10..10"
+    },
+    {
+      "id": "curve-02",
+      "title": "Unoccluded endpoint total is 6621",
+      "ok": true,
+      "detail": "x=-10:6621, x=10:6621"
+    },
+    {
+      "id": "curve-03",
+      "title": "At real median x=0 total is 5856",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "curve-04",
+      "title": "The legacy curve alone cannot select a lane",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "north-open",
+      "title": "Long shutter opening at x=-1 directly captures tick 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "north-half",
+      "title": "Saved at x=0 with exactly two real samples; preliminary report is not a signed long image",
+      "ok": true,
+      "detail": "provisional flux 11725, y 2922"
+    },
+    {
+      "id": "north-reopen",
+      "title": "Half-open archive reopens from real metadata with two samples preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "north-long",
+      "title": "Three real ticks composite to total 17594 with signed y moment +4370",
+      "ok": true,
+      "detail": "flux=17594, momentY=4370, centroid=0.24838012958963282"
+    },
+    {
+      "id": "north-accept",
+      "title": "Receiver reads the written PNGs back from disk and accepts the North package",
+      "ok": true,
+      "detail": "accepted"
+    },
+    {
+      "id": "north-centroid",
+      "title": "Centroid is decoded residual moment / photometry flux (not the disk sign)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "guard-reversal",
+      "title": "Actual reversal inside the open shutter is refused",
+      "ok": true,
+      "detail": "暗盘定向班快门只向右推进；反向不能补报。"
+    },
+    {
+      "id": "guard-tamper",
+      "title": "A flipped lane in the half-open archive fails real action replay",
+      "ok": true,
+      "detail": "Dark-watch axis, shutter or photons differ from the real action replay."
+    },
+    {
+      "id": "south-long",
+      "title": "South three-tick run gives the same total 17594 and opposite moment -4370",
+      "ok": true,
+      "detail": "flux=17594, momentY=-4370, verdict=accepted"
+    },
+    {
+      "id": "photo-north",
+      "title": "Photometry North short at x=0 gives actual total 5856 and moment +1474",
+      "ok": true,
+      "detail": "centroid=0.25170765027322406"
+    },
+    {
+      "id": "photo-south",
+      "title": "Photometry South short at x=0 gives actual total 5856 and moment -1474",
+      "ok": true,
+      "detail": "centroid=-0.25170765027322406"
+    },
+    {
+      "id": "other-shift-fixture",
+      "title": "Shift 0439 reproduces 0437 pixels exactly (same protocol/lane)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "case-01",
+      "title": "Other-side same-total image (17594, moment -4370) is returned",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "id": "case-02",
+      "title": "Same-value image from another shift number 0439 is returned",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "id": "case-03",
+      "title": "Wrong-tick actual ruler (third mark at column 13) is returned",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "id": "case-04",
+      "title": "Misplaced track-sign ruler (column 14 instead of 10) is returned",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "id": "case-05",
+      "title": "Transparent key camera pixel is held as awaiting evidence",
+      "ok": true,
+      "detail": "expected pending, got pending"
+    },
+    {
+      "id": "case-06",
+      "title": "One camera-image replacement with the opaque true original finalizes the package",
+      "ok": true,
+      "detail": "expected accepted, got accepted"
+    },
+    {
+      "id": "case-07",
+      "title": "Transparent key ruler mark is held pending and the true ruler re-verifies",
+      "ok": true,
+      "detail": "expected pending, got pending"
+    },
+    {
+      "id": "case-08",
+      "title": "A non-native 23×18 upload is rejected",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "id": "package-0437-orientation-north",
+      "title": "Legitimate package accepted: 0437 orientation north",
+      "ok": true,
+      "detail": "accepted"
+    },
+    {
+      "id": "package-0438-orientation-south",
+      "title": "Legitimate package accepted: 0438 orientation south",
+      "ok": true,
+      "detail": "accepted"
+    },
+    {
+      "id": "package-0441-photometry-north",
+      "title": "Legitimate package accepted: 0441 photometry north",
+      "ok": true,
+      "detail": "accepted"
+    },
+    {
+      "id": "package-0442-photometry-south",
+      "title": "Legitimate package accepted: 0442 photometry south",
+      "ok": true,
+      "detail": "accepted"
+    },
+    {
+      "id": "package-0439-orientation-north-duplicate",
+      "title": "Legitimate package accepted: 0439 orientation north duplicate",
+      "ok": true,
+      "detail": "accepted"
+    }
+  ],
+  "caseResults": [
+    {
+      "id": "case-01",
+      "title": "Other-side same-total image (17594, moment -4370) is returned",
+      "expected": "rejected",
+      "actual": "rejected",
+      "ok": true,
+      "reasons": [
+        "相机有号矩符号与装片轨道不一致，不能按总光或镜名定边。",
+        "跨件一致性核对未通过（若有关键透明像元，结论应为待补而非退件）。",
+        "相机原灰值的总量/有号矩与真实定向岗（north）不符：解码 flux=17594, y=-4370，应为 17594/4370。",
+        "相机原图有 40 处灰值与班档逐像不符。"
+      ],
+      "cameraStatus": "contradicts",
+      "rulerStatus": "verified"
+    },
+    {
+      "id": "case-02",
+      "title": "Same-value image from another shift number 0439 is returned",
+      "expected": "rejected",
+      "actual": "rejected",
+      "ok": true,
+      "reasons": [
+        "班号不符：图片第17行末四列解码为 0439，班档为 0437（同值的另一班也必须退）。",
+        "班号不符：图片第17行末四列解码为 0439，班档为 0437（同值的另一班也必须退）。"
+      ],
+      "cameraStatus": "contradicts",
+      "rulerStatus": "contradicts"
+    },
+    {
+      "id": "case-03",
+      "title": "Wrong-tick actual ruler (third mark at column 13) is returned",
+      "expected": "rejected",
+      "actual": "rejected",
+      "ok": true,
+      "reasons": [
+        "独立轴尺行位与真实实拍拍次对不上。",
+        "跨件一致性核对未通过（若有关键透明像元，结论应为待补而非退件）。",
+        "轴位错拍：第3拍行3列12（x=1）应为拍次色 [186,146,206,255]，实得 [21,30,46,255]。",
+        "实际尺存在错位/错拍色标：(13,3)（第3拍色）。"
+      ],
+      "cameraStatus": "verified",
+      "rulerStatus": "contradicts"
+    },
+    {
+      "id": "case-04",
+      "title": "Misplaced track-sign ruler (column 14 instead of 10) is returned",
+      "expected": "rejected",
+      "actual": "rejected",
+      "ok": true,
+      "reasons": [
+        "独立轴尺第6–8行轨符号与班档装片不一致。",
+        "跨件一致性核对未通过（若有关键透明像元，结论应为待补而非退件）。",
+        "轨符号错位：第1拍行6列10（y=-2）应为拍次色 [105,194,173,255]，实得 [21,30,46,255]。",
+        "轨符号错位：第2拍行7列10（y=-2）应为拍次色 [226,159,96,255]，实得 [21,30,46,255]。",
+        "轨符号错位：第3拍行8列10（y=-2）应为拍次色 [186,146,206,255]，实得 [21,30,46,255]。",
+        "实际尺存在错位/错拍色标：(14,6)（第1拍色），(14,7)（第2拍色），(14,8)（第3拍色）。"
+      ],
+      "cameraStatus": "verified",
+      "rulerStatus": "contradicts"
+    },
+    {
+      "id": "case-05",
+      "title": "Transparent key camera pixel is held as awaiting evidence",
+      "expected": "pending",
+      "actual": "pending",
+      "ok": true,
+      "reasons": [
+        "camera 有关键透明像元待补：(8,8)"
+      ],
+      "cameraStatus": "pending",
+      "rulerStatus": "verified"
+    },
+    {
+      "id": "case-06",
+      "title": "One camera-image replacement with the opaque true original finalizes the package",
+      "expected": "accepted",
+      "actual": "accepted",
+      "ok": true,
+      "reasons": [],
+      "cameraStatus": "verified",
+      "rulerStatus": "verified"
+    },
+    {
+      "id": "case-07",
+      "title": "Transparent key ruler mark is held pending and the true ruler re-verifies",
+      "expected": "pending",
+      "actual": "pending",
+      "ok": true,
+      "reasons": [
+        "独立轴尺行位与真实实拍拍次对不上。",
+        "跨件一致性核对未通过（若有关键透明像元，结论应为待补而非退件）。",
+        "ruler 有关键透明像元待补：(12,3)"
+      ],
+      "cameraStatus": "verified",
+      "rulerStatus": "pending"
+    },
+    {
+      "id": "case-08",
+      "title": "A non-native 23×18 upload is rejected",
+      "expected": "rejected",
+      "actual": "rejected",
+      "ok": true,
+      "reasons": [
+        "Native original must be 24×18 (got 23×18)."
+      ],
+      "cameraStatus": "contradicts",
+      "rulerStatus": "verified"
+    }
+  ],
+  "packages": {
+    "0437 orientation north": {
+      "verdict": "accepted",
+      "centroid": {
+        "y": 0.24838012958963282,
+        "flux": 17594,
+        "signedResidualYMoment": 4370
+      },
+      "camera": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "ruler": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "reasons": []
+    },
+    "0438 orientation south": {
+      "verdict": "accepted",
+      "centroid": {
+        "y": -0.24838012958963282,
+        "flux": 17594,
+        "signedResidualYMoment": -4370
+      },
+      "camera": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "ruler": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "reasons": []
+    },
+    "0441 photometry north": {
+      "verdict": "accepted",
+      "centroid": {
+        "y": 0.25170765027322406,
+        "flux": 5856,
+        "signedResidualYMoment": 1474
+      },
+      "camera": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "ruler": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "reasons": []
+    },
+    "0442 photometry south": {
+      "verdict": "accepted",
+      "centroid": {
+        "y": -0.25170765027322406,
+        "flux": 5856,
+        "signedResidualYMoment": -1474
+      },
+      "camera": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "ruler": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "reasons": []
+    },
+    "0439 orientation north duplicate": {
+      "verdict": "accepted",
+      "centroid": {
+        "y": 0.24838012958963282,
+        "flux": 17594,
+        "signedResidualYMoment": 4370
+      },
+      "camera": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "ruler": {
+        "status": "verified",
+        "missing": [],
+        "contradictions": []
+      },
+      "reasons": []
+    }
+  },
+  "summary": {
+    "checks": 29,
+    "passed": 29,
+    "failed": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "transit-dark-watch@1",
+  "state": {
+    "schema": "transit-dark-watch@1",
+    "kind": "dark-watch",
+    "shiftNo": "0437",
+    "duty": "orientation",
+    "lane": "north",
+    "initial": -1,
+    "x": 0,
+    "actions": [
+      {
+        "type": "long-open",
+        "x": -1,
+        "ticks": 1
+      },
+      {
+        "type": "step",
+        "x": 0,
+        "committed": false
+      }
+    ],
+    "exposures": [],
+    "shutter": [
+      {
+        "x": -1,
+        "y": -2
+      },
+      {
+        "x": 0,
+        "y": -2
+      }
+    ],
+    "status": "active"
+  }
+}

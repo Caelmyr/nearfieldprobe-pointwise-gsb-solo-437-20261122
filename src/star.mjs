@@ -7,3 +7,8 @@ export const grid=Object.freeze(Array.from({length:side*side},(_,index)=>{
 export function expose(x,y){
   return grid.map(cell=>(cell.x-x)**2+(cell.y-y)**2<=4?0:cell.light);
 }
+// Add real per-tick images pixel by pixel into one accumulated exposure.
+export function composite(samples){
+  const frames=samples.map(({x,y})=>expose(x,y));
+  return grid.map((_,index)=>frames.reduce((total,pixels)=>total+pixels[index],0));
+}

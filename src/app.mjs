@@ -3,6 +3,7 @@ import {centroid} from './moment.mjs';
 import {bound,mount} from './rail.mjs';
 import {camera,height,inspect,ruler,width} from './receipt.mjs';
 import {live,move,snapshot,startLong} from './shutter.mjs';
+import {initWatchDesk} from './watch-ui.mjs';
 const $=id=>document.getElementById(id);
 let current=mount('north');
 const element=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node;};
@@ -67,3 +68,4 @@ file('verify',async input=>{
   }finally{image.close();}
 });
 render();
+initWatchDesk();

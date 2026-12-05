@@ -1,14 +1,10 @@
 import {bound,lanes,verifyStep} from './rail.mjs';
-import {expose,grid} from './star.mjs';
+import {composite} from './star.mjs';
 const maxRecords=50;
 const log=(state,act,values)=>({...state,...values,actions:[...state.actions,act]});
 function sample(state,x){return {x,y:lanes[state.lane]};}
-function image(samples){
-  const split=samples.map(({x,y})=>expose(x,y));
-  return grid.map((_,index)=>split.reduce((light,pixels)=>light+pixels[index],0));
-}
 function commit(state,type,samples){
-  return [...state.exposures,{number:state.exposures.length+1,type,samples,pixels:image(samples)}];
+  return [...state.exposures,{number:state.exposures.length+1,type,samples,pixels:composite(samples)}];
 }
 function canPhotograph(state){
   if(state.shutter)throw new RangeError('Finish the open shutter first.');
@@ -30,4 +26,4 @@ export function move(state,direction){
   if(samples.length===3)return log(state,{type:'move',direction},{x,shutter:null,exposures:commit(state,'long',samples)});
   return log(state,{type:'move',direction},{x,shutter:samples});
 }
-export function live(state){const samples=[sample(state,state.x)];return {number:0,type:'preview',samples,pixels:image(samples)};}
+export function live(state){const samples=[sample(state,state.x)];return {number:0,type:'preview',samples,pixels:composite(samples)};}

@@ -1,0 +1,31 @@
+Transit Ledger — dark-watch handover real run
+node v22.23.4  2026-12-05T13:58:05.064Z
+PASS  curve-01  Both tracks run at every real x; total curve is pointwise identical — 21 ticks x=-10..10
+PASS  curve-02  Unoccluded endpoint total is 6621 — x=-10:6621, x=10:6621
+PASS  curve-03  At real median x=0 total is 5856
+PASS  curve-04  The legacy curve alone cannot select a lane
+PASS  north-open  Long shutter opening at x=-1 directly captures tick 1
+PASS  north-half  Saved at x=0 with exactly two real samples; preliminary report is not a signed long image — provisional flux 11725, y 2922
+PASS  north-reopen  Half-open archive reopens from real metadata with two samples preserved
+PASS  north-long  Three real ticks composite to total 17594 with signed y moment +4370 — flux=17594, momentY=4370, centroid=0.24838012958963282
+PASS  north-accept  Receiver reads the written PNGs back from disk and accepts the North package — accepted
+PASS  north-centroid  Centroid is decoded residual moment / photometry flux (not the disk sign)
+PASS  guard-reversal  Actual reversal inside the open shutter is refused — 暗盘定向班快门只向右推进；反向不能补报。
+PASS  guard-tamper  A flipped lane in the half-open archive fails real action replay — Dark-watch axis, shutter or photons differ from the real action replay.
+PASS  south-long  South three-tick run gives the same total 17594 and opposite moment -4370 — flux=17594, momentY=-4370, verdict=accepted
+PASS  photo-north  Photometry North short at x=0 gives actual total 5856 and moment +1474 — centroid=0.25170765027322406
+PASS  photo-south  Photometry South short at x=0 gives actual total 5856 and moment -1474 — centroid=-0.25170765027322406
+PASS  other-shift-fixture  Shift 0439 reproduces 0437 pixels exactly (same protocol/lane)
+PASS  case-01  Other-side same-total image (17594, moment -4370) is returned — expected rejected, got rejected
+PASS  case-02  Same-value image from another shift number 0439 is returned — expected rejected, got rejected
+PASS  case-03  Wrong-tick actual ruler (third mark at column 13) is returned — expected rejected, got rejected
+PASS  case-04  Misplaced track-sign ruler (column 14 instead of 10) is returned — expected rejected, got rejected
+PASS  case-05  Transparent key camera pixel is held as awaiting evidence — expected pending, got pending
+PASS  case-06  One camera-image replacement with the opaque true original finalizes the package — expected accepted, got accepted
+PASS  case-07  Transparent key ruler mark is held pending and the true ruler re-verifies — expected pending, got pending
+PASS  case-08  A non-native 23×18 upload is rejected — expected rejected, got rejected
+PASS  package-0437-orientation-north  Legitimate package accepted: 0437 orientation north — accepted
+PASS  package-0438-orientation-south  Legitimate package accepted: 0438 orientation south — accepted
+PASS  package-0441-photometry-north  Legitimate package accepted: 0441 photometry north — accepted
+PASS  package-0442-photometry-south  Legitimate package accepted: 0442 photometry south — accepted
+PASS  package-0439-orientation-north-duplicate  Legitimate package accepted: 0439 orientation north duplicate — accepted

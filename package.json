@@ -1,0 +1,13 @@
+{
+  "name": "transit-ledger",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Transit Ledger optical shutter bench with the dark-disk observation handover shift",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "handover": "node scripts/run-handover.mjs",
+    "check": "node --check src/app.mjs && node --check src/watch-ui.mjs && node --check src/watch.mjs && node --check src/handover.mjs && node --check src/receipt.mjs && node --check src/png.mjs && node --check scripts/run-handover.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

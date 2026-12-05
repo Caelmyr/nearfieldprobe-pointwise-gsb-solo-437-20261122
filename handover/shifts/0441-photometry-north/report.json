@@ -1,0 +1,48 @@
+{
+  "shiftNo": "0441",
+  "duty": "photometry",
+  "lane": "north",
+  "status": "complete",
+  "actions": [
+    {
+      "type": "short",
+      "x": 0,
+      "number": 1
+    }
+  ],
+  "frame": {
+    "number": 1,
+    "type": "single",
+    "samples": [
+      {
+        "x": 0,
+        "y": -2
+      }
+    ],
+    "measurement": {
+      "flux": 5856,
+      "x": 0,
+      "y": 1474
+    }
+  },
+  "centroidY": 0.25170765027322406,
+  "acceptance": {
+    "verdict": "accepted",
+    "centroid": {
+      "y": 0.25170765027322406,
+      "flux": 5856,
+      "signedResidualYMoment": 1474
+    },
+    "camera": {
+      "status": "verified",
+      "missing": [],
+      "contradictions": []
+    },
+    "ruler": {
+      "status": "verified",
+      "missing": [],
+      "contradictions": []
+    },
+    "reasons": []
+  }
+}

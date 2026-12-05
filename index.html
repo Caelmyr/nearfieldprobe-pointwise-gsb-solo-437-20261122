@@ -4,4 +4,45 @@
 <div class="layout"><section><h2>Star camera</h2><canvas id="image" width="24" height="18" role="img" aria-label="Native resolved star image"></canvas><dl><div><dt>Flux</dt><dd id="flux"></dd></div><div><dt>Y moment</dt><dd id="moment"></dd></div><div><dt>Light center</dt><dd id="centroid"></dd></div></dl></section>
 <section><h2>Occulting disk</h2><div class="controls"><label>Track <select id="track"><option value="north">North</option><option value="south">South</option></select></label><label>Origin <input id="origin" type="number" min="-10" max="10" value="-10"></label><button id="mount">Mount disk</button></div><div id="rail" aria-label="Disk position on rail"></div><div class="controls"><button id="left">One tick left</button><button id="right">One tick right</button></div><div class="controls"><button id="single">Capture one tick</button><button id="long" class="primary">Open three-tick shutter</button></div><p id="shutter"></p><p id="notice" role="status"></p><canvas id="ruler" width="24" height="18" role="img" aria-label="Axial exposure ruler"></canvas></section>
 <section><h2>Original exposures</h2><label>Photo <select id="view"><option value="live">Live image</option></select></label><div class="controls"><button id="png">Star PNG</button><button id="scale">Ruler PNG</button><button id="csv">Exposure CSV</button><button id="receipt">Photo JSON</button></div></section>
-<section><h2>Archive and originals</h2><div class="controls"><button id="save">Save shift</button><label class="upload">Open shift<input id="open" type="file" accept=".json"></label></div><div class="controls"><label>Camera <select id="role"><option value="camera">Star</option><option value="ruler">Ruler</option></select></label><label class="upload">Check PNG<input id="verify" type="file" accept="image/png"></label></div><p id="audit" role="status"></p></section></div></main><script type="module" src="src/app.mjs"></script></body></html>
+<section><h2>Archive and originals</h2><div class="controls"><button id="save">Save shift</button><label class="upload">Open shift<input id="open" type="file" accept=".json"></label></div><div class="controls"><label>Camera <select id="role"><option value="camera">Star</option><option value="ruler">Ruler</option></select></label><label class="upload">Check PNG<input id="verify" type="file" accept="image/png"></label></div><p id="audit" role="status"></p></section></div>
+<section id="watch-desk" aria-labelledby="watch-title">
+  <h2 id="watch-title">Dark-disk observation shift · 暗盘观测班交接台</h2>
+  <p class="w-lead">一班只接一项用途：光度岗在真实中位 x=0 短拍一格报实际总光，保留南北对称歧义；定向岗在真实 x=−1 开三拍长快门，开闸即采第一格，再实过 x=0、x=1，三真帧逐像相加才关闸定案。两张 24×18 原件第 17 行末四列盖新班号、(17,18) 放实际曝光序，不占普通原片像元。旧总光曲线逐点相同，不能选边、不能以预演或镜名签实拍。</p>
+  <div class="controls">
+    <label>班号 <input id="w-no" type="text" inputmode="numeric" maxlength="4" value="0437" aria-label="Four-digit shift number"></label>
+    <label>用途 <select id="w-duty"><option value="orientation">定向岗 · x=−1 起三拍长快门</option><option value="photometry">光度岗 · x=0 中位短拍一格</option></select></label>
+    <label>装片轨道 <select id="w-lane"><option value="north">North · 盘 y=−2</option><option value="south">South · 盘 y=+2</option></select></label>
+    <button id="w-open" class="primary">开班（真实装片）</button>
+    <label class="upload">重开班档 JSON<input id="w-openfile" type="file" accept=".json"></label>
+  </div>
+  <div class="controls">
+    <button id="w-shot" disabled>真实短拍一格（x=0）</button>
+    <button id="w-long" class="primary" disabled>开启长快门（x=−1，立即采第一格）</button>
+    <button id="w-step" disabled>真实向右一步</button>
+    <button id="w-prelim" disabled>初步报告（只看已采几次）</button>
+  </div>
+  <p id="w-notice" role="status"></p>
+  <p id="w-status" role="status">尚未开班。</p>
+  <div class="w-grid">
+    <figure><canvas id="w-image" width="24" height="18" aria-label="Dark watch star camera original"></canvas><figcaption>星光相机原图 · 第0–16行/列逐灰值 · 第17行班号/曝光序</figcaption></figure>
+    <figure><canvas id="w-ruler" width="24" height="18" aria-label="Dark watch independent axis ruler"></canvas><figcaption>独立轴原尺 · 行1–3列11+x轴位 · 行6–8列12+y轨符号 · 短拍只标第一次</figcaption></figure>
+    <div class="w-side">
+      <dl id="w-metrics"><dt>状态</dt><dd>未开班</dd></dl>
+      <div class="controls">
+        <button id="w-cam-png" disabled>导出相机 PNG</button>
+        <button id="w-rul-png" disabled>导出轴尺 PNG</button>
+        <button id="w-csv" disabled>本班 CSV</button>
+        <button id="w-save" disabled>保存班档 JSON</button>
+        <button id="w-download-report" disabled>下载验收报告</button>
+      </div>
+      <div class="controls">
+        <label class="upload">接收/替换相机原图<input id="w-cam-file" type="file" accept="image/png"></label>
+        <label class="upload">接收/替换轴尺原图<input id="w-rul-file" type="file" accept="image/png"></label>
+        <button id="w-accept" class="primary" disabled>定案验收</button>
+      </div>
+      <p id="w-audit" role="status"></p>
+    </div>
+  </div>
+  <pre id="w-report" class="w-reportbox" hidden></pre>
+</section>
+</main><script type="module" src="src/app.mjs"></script></body></html>

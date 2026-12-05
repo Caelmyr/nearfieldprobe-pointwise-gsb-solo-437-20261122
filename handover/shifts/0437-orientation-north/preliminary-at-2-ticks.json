@@ -1,0 +1,31 @@
+{
+  "schema": "transit-dark-watch@1",
+  "shiftNo": "0437",
+  "duty": "orientation",
+  "dutyLabel": "定向岗",
+  "lane": "north",
+  "laneY": -2,
+  "x": 0,
+  "status": "active",
+  "complete": false,
+  "capturedTicks": 2,
+  "requiredTicks": 3,
+  "samples": [
+    {
+      "x": -1,
+      "y": -2
+    },
+    {
+      "x": 0,
+      "y": -2
+    }
+  ],
+  "provisional": {
+    "flux": 11725,
+    "x": 724,
+    "y": 2922,
+    "centroidY": 0.24921108742004264
+  },
+  "certifiedExposure": null,
+  "note": "仅为初步进度：已采格数如上，未成的长图不签认证、不导出定案原件。"
+}
